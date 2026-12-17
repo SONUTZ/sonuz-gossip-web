@@ -29,6 +29,70 @@
 .object{--pose:rotateX(10deg) rotateY(-22deg) rotateZ(-8deg);--hover:rotateX(-5deg) rotateY(17deg)}
 .object b{inset:34% 10% 7%;border-radius:8px;background:linear-gradient(145deg,#53213b,#220e20);border:2px solid var(--glow);box-shadow:9px 12px 0 #190d1a;transform:translateZ(14px)}.object i:nth-child(2),.object i:nth-child(3){height:16%;left:10%;right:10%;border-radius:4px;background:repeating-linear-gradient(125deg,#ffe4f3 0 10%,#73294d 10% 22%);transform:translateZ(20px);top:30%}.object i:nth-child(3){top:14%;transform:translateZ(25px) rotateZ(-19deg);transform-origin:5% bottom}.object i:last-child{inset:53% 26% 25%;transform:translateZ(22px);border-block:2px solid #ffc4df}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://sonuzgossip.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:56%;--cover-mobile-focus:62%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Cultura y medios</div>
         <h1 id="portada">Detrás del titular</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><b></b><i></i><i></i><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -71,7 +141,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Una noticia en su contexto</h2>
       <p>Antes de compartir una historia, mira la fecha, identifica la fuente y separa la información del comentario. Es una manera sencilla de entender qué cambió desde que salió el titular.</p>
     </section>
